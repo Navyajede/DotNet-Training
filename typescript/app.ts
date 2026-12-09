@@ -1,12 +1,24 @@
+class Demo{
+    title:string="demo class"
+    display():void{
+        console.log("this is super class's super class");
+    }
+}
+class Test extends Demo{
+    test_method():void{
+        console.log("this is super class")
+    }
+}
+class project extends Test{
+    CalculateSalary() {
+        throw new Error("Method not implemented.");
+    }
+    project_properties():void{
+        console.log("this is the sub class")
+        this.display()
+        this.test_method()
+    }
+}
+let p = new project();
 
-let studentName: string = "Navya";
-let age: number = 21;
-age="hello"; // This line will cause a TypeScript error because 'age' is declared as a number type and cannot be assigned a string value.
-let marks: number = 90;
-let isPassed: boolean = true;
-
-console.log("Student Details");
-console.log("Name:", studentName);
-console.log("Age:", age);
-console.log("Marks:", marks);
-console.log("Passed:", isPassed);
+p.project_properties();

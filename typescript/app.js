@@ -1,11 +1,21 @@
 "use strict";
-let studentName = "Navya";
-let age = 21;
-age = "hello"; // This line will cause a TypeScript error because 'age' is declared as a number type and cannot be assigned a string value.
-let marks = 90;
-let isPassed = true;
-console.log("Student Details");
-console.log("Name:", studentName);
-console.log("Age:", age);
-console.log("Marks:", marks);
-console.log("Passed:", isPassed);
+class Demo {
+    title = "demo class";
+    display() {
+        console.log("this is super class's super class");
+    }
+}
+class Test extends Demo {
+    test_method() {
+        console.log("this is super class");
+    }
+}
+class project extends Test {
+    project_properties() {
+        console.log("this is the sub class");
+        this.display();
+        this.test_method();
+    }
+}
+let p = new project();
+p.project_properties();
