@@ -1,0 +1,61 @@
+
+<div class="container mt-4">
+
+  <h2 class="mb-2">Admin Dashboard</h2>
+
+  <p class="text-muted">
+    Welcome, {{ adminEmail }}!
+  </p>
+
+  <div class="row mt-4">
+
+    <!-- Employee Count -->
+    <div class="col-md-4">
+      <div class="card shadow text-center p-4">
+        <h5 class="text-muted">Total Employees</h5>
+
+        <h1 class="text-primary">
+          {{ totalEmployees }}
+        </h1>
+
+        <p class="mb-0">Employees registered</p>
+      </div>
+    </div>
+
+    <!-- Employee List -->
+    <div class="col-md-4">
+      <div class="card shadow text-center p-4">
+        <h5>Manage Employees</h5>
+
+        <p>View all employee details.</p>
+
+        <a routerLink="/admin/employees" class="btn btn-primary">
+          View Employees
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Recent Employees -->
+  <h4 class="mt-5">Employee Overview</h4>
+
+  <table class="table table-bordered table-striped mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.role }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
