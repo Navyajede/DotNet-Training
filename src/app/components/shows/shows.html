@@ -1,0 +1,111 @@
+<div class="container mt-4">
+
+  <h2 class="text-center fw-bold mb-4">Explore TV Shows</h2>
+
+  <!-- Search -->
+  <div class="mb-4">
+    <input
+      type="text"
+      class="form-control form-control-lg"
+      placeholder="Search TV shows..."
+      (input)="searchShows($event)">
+  </div>
+
+  <!-- Filters -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+      <select class="form-select"
+              [(value)]="selectedLanguage"
+              (change)="selectedLanguage = $any($event.target).value; applyFilters()">
+        <option value="">All Languages</option>
+        @for (language of languages; track language) {
+          <option [value]="language">{{ language }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <select class="form-select"
+              [value]="selectedGenre"
+              (change)="selectedGenre = $any($event.target).value; applyFilters()">
+        <option value="">All Genres</option>
+        @for (genre of genres; track genre) {
+          <option [value]="genre">{{ genre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <select class="form-select"
+              [value]="selectedRating"
+              (change)="selectedRating = $any($event.target).value; applyFilters()">
+        <option value="">All Ratings</option>
+        <option value="high">8 and above</option>
+        <option value="medium">6 to below 8</option>
+        <option value="low">Below 6</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <select class="form-select"
+              [value]="selectedStatus"
+              (change)="selectedStatus = $any($event.target).value; applyFilters()">
+        <option value="">All Status</option>
+        <option value="Running">Running</option>
+        <option value="Ended">Ended</option>
+        <option value="To Be Determined">To Be Determined</option>
+        <option value="In Development">In Development</option>
+      </select>
+    </div>
+
+  </div>
+
+  <button class="btn btn-outline-secondary mb-4"
+          (click)="clearFilters()">
+    Clear Filters
+  </button>
+
+  <!-- Loading -->
+  @if (loading) {
+    <div class="text-center my-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="mt-2">Loading shows...</p>
+    </div>
+  }
+
+  <!-- Error -->
+  @if (error) {
+    <div class="alert alert-danger">
+      {{ error }}
+    </div>
+  }
+
+  <!-- Show Cards -->
+  @if (!loading && !error) {
+
+    @if (filteredShows.length > 0) {
+
+      <div class="row g-4">
+
+        @for (show of filteredShows; track show.id) {
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <app-show-card [show]="show"></app-show-card>
+          </div>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="alert alert-warning text-center">
+        No Shows Found
+      </div>
+
+    }
+
+  }
+
+</div>

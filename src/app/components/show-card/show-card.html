@@ -1,0 +1,43 @@
+<div class="card h-100 shadow-sm">
+
+  <img
+    [src]="show.image?.medium || 'https://placehold.co/300x400?text=No+Image'"
+    class="card-img-top show-poster"
+    [alt]="show.name">
+
+  <div class="card-body">
+
+    <h5 class="card-title fw-bold">{{ show.name }}</h5>
+
+    <p class="mb-1">
+      <strong>Language:</strong> {{ show.language || 'Unknown' }}
+    </p>
+
+    <p class="mb-1">
+      <strong>Genres:</strong> {{ show.genres | genreFormat }}
+    </p>
+
+    <p class="mb-1">
+      <strong>Rating:</strong>
+      {{ show.rating?.average | ratingStatus }}
+    </p>
+
+    <p class="mb-1">
+      <strong>Runtime:</strong>
+      {{ show.runtime | runtimeFormat }}
+    </p>
+
+    <p class="mb-3">
+      <strong>Status:</strong>
+      <span class="badge bg-success">
+        {{ show.status | showStatus }}
+      </span>
+    </p>
+
+    <a [routerLink]="['/shows', show.id]"
+       class="btn btn-primary w-100">
+      View Details
+    </a>
+
+  </div>
+</div>
