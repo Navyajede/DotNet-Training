@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(0, 0, 0);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        input{
+            width: 300px;
+            height: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        ol{
+            list-style-type: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        li{
+            font-size: 20px;
+            margin: 10px;
+            width: 300px;
+            background-color: rgb(88, 80, 80);
+        }
+    </style>
+    
+</head>
+<body>
+    <label for="name">skillSearch</label>
+    <input type="search" placeholder="search skill" id="name" onkeyup="search()">
+    <ul>
+        <ol>
+            <h1>Skills</h1>
+            <li>webDevelopment</li>
+            <li>machineLearning</li>
+            <li>DataAnalysis</li>
+            <li>DatabaseManagement</li>
+            <li>DataVisualization</li>
+            <li>DeepLearning</li>
+            <li>DevOps</li>
+        </ol>
+    </ul>
+    <script>
+        let input=document.querySelector("input");
+        let listitems=document.querySelectorAll("ol li");
+        input.addEventListener("keyup",function(){
+            let searchSkill=input.value;
+            //using ternary operator to check if the input value is empty or not
+            listitems.forEach(function(item){
+                let skill=item.textContent;
+                skill.toLowerCase().includes(searchSkill.toLowerCase()) ? item.style.display="block" : item.style.display="none";
+            });
+        
+    
+
+
+            
+        });
+
+
+    </script>
+    
+</body>
+</html>

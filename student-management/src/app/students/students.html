@@ -1,0 +1,14 @@
+<h1>Student Information</h1>
+
+<h2>Total Students: {{ allStudents.length }}</h2>
+
+<div class="students-container">
+
+  @for(student of allStudents; track student.id) {
+
+    <app-student-card [student]="student">
+    </app-student-card>
+
+  }
+
+</div>

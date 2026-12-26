@@ -1,0 +1,53 @@
+
+<div class="container mt-4">
+
+  <h2>Employee Dashboard</h2>
+
+  <p class="text-muted">
+    Welcome, {{ employeeEmail }}!
+  </p>
+
+  <div class="row mt-4">
+
+    <div class="col-md-5">
+      <div class="card shadow p-4">
+        <h5>My Profile</h5>
+
+        <hr>
+
+        <p><strong>Email:</strong> {{ employeeEmail }}</p>
+
+        <p><strong>Department:</strong> {{ department }}</p>
+
+        <p><strong>Role:</strong> Employee</p>
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <div class="card shadow p-4">
+        <h5>My Tasks</h5>
+
+        <hr>
+
+        <div *ngFor="let task of tasks" class="mb-3">
+
+          <h6>{{ task.title }}</h6>
+
+          <span
+            class="badge"
+            [ngClass]="{
+              'bg-success': task.status === 'Completed',
+              'bg-warning text-dark': task.status === 'In Progress',
+              'bg-secondary': task.status === 'Pending'
+            }">
+            {{ task.status }}
+          </span>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>

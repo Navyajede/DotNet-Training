@@ -1,0 +1,20 @@
+.details-card {
+    width: 350px;
+    margin: 40px auto;
+    padding: 25px;
+    text-align: center;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+
+.details-card img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.details-card h2 {
+    color: #1d3557;
+}

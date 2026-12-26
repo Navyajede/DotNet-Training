@@ -1,0 +1,134 @@
+
+<div
+  class="card h-100 shadow-sm"
+  appMovieHighlight
+  [appTrendingMovie]="movie.rating">
+  <!-- Movie Poster -->
+  <img
+    [src]="movie.poster"
+    class="card-img-top movie-poster"
+    [alt]="movie.name"
+    (error)="$any($event.target).src = 'https://placehold.co/500x750?text=Poster+Not+Available'">
+
+  <div class="card-body">
+
+    <!-- Movie Name -->
+    <h5 class="card-title">
+      {{ movie.name | uppercase }}
+    </h5>
+
+    <!-- ngClass: Movie Status -->
+    <span
+      class="badge"
+      [ngClass]="{
+        'bg-success': movie.status === 'Now Showing',
+        'bg-warning text-dark': movie.status === 'Coming Soon',
+        'bg-danger': movie.status === 'Housefull'
+      }">
+      {{ movie.status }}
+    </span>
+
+    <!-- Language and Genre -->
+    <p class="text-muted mt-2">
+      {{ movie.language }} | {{ movie.genre }}
+    </p>
+
+    <!-- Description -->
+    <p>{{ movie.description }}</p>
+
+    <!-- Duration -->
+    <p>
+      <strong>Duration:</strong>
+      {{ movie.duration | movieDuration}} minutes
+    </p>
+
+    <!-- ngStyle: Rating -->
+    <p>
+      <strong>Rating:</strong>
+      <span [ngStyle]="{
+        'color': movie.rating >= 8 ? 'green' :
+        movie.rating >= 5 ? 'orange' : 'red'
+      }">
+        {{ movie.rating }}
+      </span>
+    </p>
+
+    <p>
+  <strong>Original Price:</strong>
+  {{ movie.ticketPrice | currency:'INR' }}
+</p>
+
+<p>
+  <strong>Discount:</strong>
+  {{ movie.discount }}%
+</p>
+
+<p>
+  <strong>Final Ticket Price:</strong>
+
+  <span class="text-success fw-bold">
+    {{ movie.ticketPrice | discount:movie.discount | currency:'INR' }}
+  </span>
+</p>
+
+    <!-- Available Seats -->
+    <p>
+      <strong>Available Seats:</strong>
+      {{ movie.availableSeats }}
+    </p>
+
+    <!-- ngIf: Book Now Button -->
+    <button
+  class="btn btn-primary w-100"
+  *ngIf="movie.availableSeats > 0 && movie.status === 'Now Showing'"
+  (click)="bookTicket()">
+
+  Book Now
+
+</button>
+    <!-- Sold Out Alert -->
+    <div
+      class="alert alert-danger mt-2"
+      *ngIf="movie.availableSeats === 0">
+      Sold Out
+    </div>
+
+    <!-- Coming Soon Alert -->
+    <div
+      class="alert alert-warning mt-2"
+      *ngIf="movie.status === 'Coming Soon'">
+      Advance Booking Not Started
+    </div>
+
+    <!-- ngSwitch: Movie Status -->
+    <div [ngSwitch]="movie.status">
+
+      <div
+        *ngSwitchCase="'Now Showing'"
+        class="alert alert-success mt-2">
+        Book Your Tickets
+      </div>
+
+      <div
+        *ngSwitchCase="'Coming Soon'"
+        class="alert alert-warning mt-2">
+        Releasing Soon
+      </div>
+
+      <div
+        *ngSwitchCase="'Housefull'"
+        class="alert alert-danger mt-2">
+        Tickets Unavailable
+      </div>
+
+      <div
+        *ngSwitchDefault
+        class="alert alert-secondary mt-2">
+        Status Unknown
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

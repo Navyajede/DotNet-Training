@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button class="showqty" onclick="
+        console.log(`quantity : ${quantity}`)">Show Quantity</button>
+    <button class="addtocart" onclick="
+    quantity=quantity+1;
+    console.log(`quantity : ${quantity}`)
+    ">Add to Cart</button>
+    <button class="twice" onclick="
+    quantity=quantity+2
+    console.log(`quantiy : ${quantity}`)">+2</button>
+    <button class="thrice" onclick="
+    quantity=quantity+3
+    console.log(`quantiy : ${quantity}`)">+3</button>
+    <button class="reset" onclick="
+    quantity=0;
+    console.log('cart was reset');
+    console.log(`quantity:${quantity}`)">Reset Cart</button>
+    <script>
+        let quantity = 0;
+
+    </script>
+
+</body>
+</html>
