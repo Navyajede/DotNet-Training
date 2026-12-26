@@ -1,0 +1,65 @@
+
+<div class="container mt-4">
+
+  <h2 class="text-center mb-4">Available Movies</h2>
+
+  <!-- Filter Section -->
+  <div class="row mb-4">
+
+    <!-- Language Filter -->
+    <div class="col-md-6 mb-2">
+      <label class="form-label">Filter by Language</label>
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedLanguage">
+
+        <option value="All">All Languages</option>
+        <option value="Telugu">Telugu</option>
+        <option value="English">English</option>
+        <option value="Malayalam">Malayalam</option>
+
+      </select>
+    </div>
+
+    <!-- Status Filter -->
+    <div class="col-md-6 mb-2">
+      <label class="form-label">Filter by Status</label>
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedStatus">
+
+        <option value="All">All Status</option>
+        <option value="Now Showing">Now Showing</option>
+        <option value="Coming Soon">Coming Soon</option>
+        <option value="Housefull">Housefull</option>
+
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Movie Cards -->
+  <div class="row g-4">
+
+    <div
+      class="col-lg-3 col-md-4 col-sm-6"
+      *ngFor="let movie of filteredMovies">
+
+      <app-movie-card [movie]="movie"></app-movie-card>
+
+    </div>
+
+  </div>
+
+  <!-- No Movies Found -->
+  <div
+    class="alert alert-info text-center mt-4"
+    *ngIf="filteredMovies.length === 0">
+
+    No movies found!
+
+  </div>
+
+</div>
