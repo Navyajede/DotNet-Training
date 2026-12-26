@@ -1,0 +1,10 @@
+<section class="hero-section"><div class="container py-5"><div class="row align-items-center g-5">
+<div class="col-lg-6"><span class="eyebrow">YOUR HEALTH, OUR PRIORITY</span><h1 class="display-4 fw-bold mt-3">{{hospitalName}}</h1>
+<p class="lead text-secondary mt-3">{{tagline}}</p><p class="text-secondary mb-4">Connect with experienced doctors across multiple specialties. Book an appointment with a simple, convenient process.</p>
+<a class="btn btn-primary btn-lg px-4" routerLink="/appointments">Book Appointment</a>
+<div class="d-flex flex-wrap gap-4 mt-4 small text-secondary"><span>✓ Experienced doctors</span><span>✓ Multiple departments</span><span>✓ Patient-first care</span></div></div>
+<div class="col-lg-6"><div class="hero-image-wrap"><img [src]="hospitalImageUrl" alt="Modern hospital building" class="img-fluid hero-image">
+<div class="floating-note shadow"><strong class="d-block">Care you can count on</strong><span class="small text-secondary">Here for every step of your health journey</span></div></div></div>
+</div></div></section>
+<section class="container py-5"><div class="text-center mb-4"><span class="eyebrow">OUR SPECIALTIES</span><h2 class="section-title mt-2">Care across every stage of life</h2></div>
+<div class="row g-3">@for(item of specialties;track item.name){<div class="col-6 col-md-4 col-lg"><div class="specialty-card text-center p-3 h-100"><div class="specialty-icon">{{item.icon}}</div><div class="fw-semibold mt-2">{{item.name}}</div></div></div>}</div></section>

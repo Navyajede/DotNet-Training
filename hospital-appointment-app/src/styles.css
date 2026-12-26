@@ -1,0 +1,5 @@
+body{margin:0;background:#f3f7fc;color:#243b53;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{min-height:calc(100vh - 140px)}.card{border:0;border-radius:1rem}.btn{border-radius:.55rem}
+.form-control,.form-select{border-radius:.55rem;min-height:44px}
+.form-control:focus,.form-select:focus{border-color:#84adff;box-shadow:0 0 0 .2rem rgba(21,94,239,.12)}
+.section-title{color:#102a43;font-weight:750}.eyebrow{color:#155eef;font-size:.75rem;letter-spacing:.14em;font-weight:800}
